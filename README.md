@@ -115,6 +115,32 @@ Removal:
 $ sudo ./install.sh remove
 ```
 
+# Pedal vibration (Pedal Haptic Feedback module)
+Boxflat can drive MOZA's Pedal Haptic Feedback module (USB `346e:002f`, the
+"Vibration module" in Pit House). The module stores nothing: the host must read
+game telemetry and stream the effects, which is done by a small Rust program in
+[`haptics/`](haptics/), adapted from
+[omarchy-moza](https://github.com/crmne/omarchy-moza) (GPL-3.0).
+
+Build it once, before running `install.sh` or `boxflat --local`:
+
+```bash
+cd haptics
+cargo build --release
+```
+
+Boxflat starts it automatically and shows a **Pedal Vibration** page with
+per-pedal engine, gear shift, TC, ABS, lockup, brake threshold, clutch bite
+point, wheel spin and road texture effects. Settings are saved in
+`~/.config/boxflat/settings.yml`. You can also point Boxflat to another build
+with `BOXFLAT_HAPTICS_ENGINE=/path/to/boxflat-haptics`.
+
+Enable UDP telemetry in the game: Automobilista 2 / Project CARS 2 (port 5606),
+BeamNG OutGauge (4444), Forza Data Out (9999), DiRT / F1 (20777) and
+Wreckfest 2 (23123) send to `127.0.0.1`. Assetto Corsa needs omarchy-moza's
+CSP companion app sending to port 9997. Only the module's own USB connection
+is supported, not a module connected through the wheelbase.
+
 # Troubleshooting
 Below are some common problems and possible solutions:
 - `Error getting authority` when adding/updating the udev rules: make sure

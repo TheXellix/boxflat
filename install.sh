@@ -32,6 +32,12 @@ cp -r ./data "$PREFIX/usr/share/boxflat/"
 cp -r ./icons/* "$PREFIX/usr/share/icons/hicolor/"
 cp -r ./udev "$PREFIX/usr/share/boxflat/"
 cp entrypoint.py "$PREFIX/usr/share/boxflat/"
+
+# Pedal haptic feedback engine (optional, build it first with
+# "cargo build --release" inside haptics/)
+if [[ -x ./haptics/target/release/boxflat-haptics ]]; then
+    cp ./haptics/target/release/boxflat-haptics "$PREFIX/usr/share/boxflat/"
+fi
 cp ./*metainfo.xml "$PREFIX/usr/share/metainfo/"
 
 cp --preserve=mode "boxflat.sh" "$PREFIX/usr/bin/boxflat"
